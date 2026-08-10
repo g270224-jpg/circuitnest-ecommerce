@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="CircuitNest logo">
+  <rect width="40" height="40" rx="8" fill="#2f6fed"/>
+  <path d="M10 20h6 M24 20h6 M20 10v6 M20 24v6" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="20" cy="20" r="6" fill="#ffffff"/>
+</svg>

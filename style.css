@@ -1,0 +1,823 @@
+/* ==========================================================================
+   CircuitNest - style.css
+   Written mobile-first: base rules target small screens, then min-width
+   media queries add/adjust styles for tablet and desktop.
+   No CSS framework (e.g. Bootstrap) is used - all rules are hand written.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES / THEME
+   -------------------------------------------------------------------------- */
+:root {
+  --colour-primary: #2f6fed;
+  --colour-primary-dark: #173a8a;
+  --colour-secondary: #1c9a6c;
+  --colour-accent: #b8481f; /* darkened from #e3663e - see evidence/README.md, fixes low colour contrast */
+  --colour-text: #1f2430;
+  --colour-text-muted: #5a6272;
+  --colour-bg: #ffffff;
+  --colour-bg-alt: #f4f6f9;
+  --colour-border: #dfe3ea;
+  --font-base: "Segoe UI", Arial, Helvetica, sans-serif;
+  --radius: 10px;
+  --shadow-card: 0 2px 8px rgba(23, 58, 138, 0.1);
+  --shadow-card-hover: 0 8px 20px rgba(23, 58, 138, 0.18);
+  --max-width: 1200px;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET / BASE STYLES
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  font-family: var(--font-base);
+  color: var(--colour-text);
+  background-color: var(--colour-bg);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--colour-primary-dark);
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+/* Visible focus outline for keyboard users - important for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--colour-accent);
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until focused, lets keyboard users jump to main content */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--colour-primary-dark);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 100;
+  border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Screen-reader only content (used for the live region + visually-hidden labels) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left));
+}
+
+section {
+  padding: clamp(28px, 8vw, 56px) 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. BUTTONS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn--primary {
+  background-color: var(--colour-primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--colour-primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn--secondary {
+  background-color: var(--colour-bg-alt);
+  color: var(--colour-primary-dark);
+  border: 1px solid var(--colour-border);
+  width: 100%;
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background-color: var(--colour-primary);
+  color: #ffffff;
+}
+
+.btn--text {
+  background: none;
+  color: var(--colour-accent);
+  padding: 6px 8px;
+}
+
+.btn--text:hover,
+.btn--text:focus-visible {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   4. HEADER / NAVIGATION
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--colour-bg);
+  border-bottom: 1px solid var(--colour-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px max(16px, env(safe-area-inset-left));
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: clamp(1.05rem, 5vw, 1.25rem);
+  text-decoration: none;
+  color: var(--colour-primary-dark);
+  overflow-wrap: normal;
+}
+
+.nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--colour-border);
+  border-radius: 6px;
+  padding: 0;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--colour-bg);
+  border-bottom: 1px solid var(--colour-border);
+  box-shadow: 0 10px 20px rgba(23, 58, 138, 0.12);
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+}
+
+.nav__list--open {
+  display: flex;
+}
+
+.nav__list a {
+  text-decoration: none;
+  color: var(--colour-text);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+}
+
+.nav__list a[aria-current="page"] {
+  color: var(--colour-primary);
+  box-shadow: inset 3px 0 0 var(--colour-primary);
+  padding-left: 12px;
+}
+
+.nav__cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--colour-text);
+  font-weight: 600;
+}
+
+.cart-badge {
+  background-color: var(--colour-accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. HERO SECTION
+   -------------------------------------------------------------------------- */
+.hero {
+  background-image: linear-gradient(rgba(23, 58, 138, 0.55), rgba(23, 58, 138, 0.55)),
+    url("../media/images/hero/hero-banner.svg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+  padding: clamp(52px, 16vw, 96px) 0;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 10vw, 3rem);
+  margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 4vw, 1.15rem);
+  max-width: 42ch;
+  margin: 0 auto 24px;
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------------------
+   6. PRODUCT GRID & CARDS
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Reserve room while JavaScript creates product cards. This prevents the
+   footer jumping into view and then moving when the products appear. */
+#featured-products {
+  min-height: 1860px;
+}
+
+#product-grid:empty {
+  min-height: 5580px;
+}
+
+.product-card {
+  background-color: var(--colour-bg);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.product-card__link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.product-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--colour-bg-alt);
+}
+
+.product-card__body {
+  padding: 14px 16px 4px;
+}
+
+.product-card__category {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--colour-text-muted);
+}
+
+.product-card__title {
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+}
+
+.product-card__price {
+  font-weight: 700;
+  color: var(--colour-primary-dark);
+  margin: 0 0 10px;
+}
+
+.product-card__add {
+  margin: 0 16px 16px;
+  width: calc(100% - 32px);
+}
+
+/* Category filter buttons on the products page */
+.filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  margin-inline: -16px;
+  padding: 2px 16px 10px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.filter-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  border: 1px solid var(--colour-border);
+  background-color: var(--colour-bg);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.filter-btn--active,
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  background-color: var(--colour-primary);
+  color: #ffffff;
+  border-color: var(--colour-primary);
+}
+
+/* --------------------------------------------------------------------------
+   7. PRODUCT DETAIL PAGE
+   -------------------------------------------------------------------------- */
+.product-detail {
+  display: grid;
+  gap: 24px;
+}
+
+.product-detail__image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--colour-border);
+}
+
+.product-detail__category {
+  color: var(--colour-text-muted);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.product-detail__price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--colour-primary-dark);
+}
+
+.product-detail__actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.product-detail__qty {
+  width: 76px;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius);
+}
+
+/* --------------------------------------------------------------------------
+   8. CART PAGE
+   -------------------------------------------------------------------------- */
+.cart-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-areas:
+    "image name"
+    "image price"
+    "qty qty"
+    "total total"
+    "remove remove";
+  gap: 10px 14px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.cart-row__image {
+  grid-area: image;
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: var(--colour-bg-alt);
+}
+
+.cart-row__name {
+  grid-area: name;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cart-row__price {
+  grid-area: price;
+  margin: 0;
+  color: var(--colour-text-muted);
+}
+
+.qty-control {
+  grid-area: qty;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-control__btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--colour-border);
+  background-color: var(--colour-bg-alt);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.qty-control__value {
+  min-width: 20px;
+  text-align: center;
+}
+
+.cart-row__line-total {
+  grid-area: total;
+  font-weight: 700;
+  margin: 0;
+}
+
+.cart-row__remove {
+  grid-area: remove;
+  justify-self: start;
+}
+
+.cart-summary {
+  margin-top: 24px;
+  padding: 20px;
+  background-color: var(--colour-bg-alt);
+  border-radius: var(--radius);
+  text-align: right;
+}
+
+.cart-summary__total {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   9. FORMS (checkout + contact)
+   -------------------------------------------------------------------------- */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form-error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  min-height: 1.1em;
+  display: block;
+  margin-top: 4px;
+}
+
+.form-success {
+  background-color: #e5f7ee;
+  border: 1px solid var(--colour-secondary);
+  color: #146945;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  margin-top: 16px;
+}
+
+.checkout-section {
+  margin-top: 32px;
+}
+
+/* --------------------------------------------------------------------------
+   10. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--colour-primary-dark);
+  color: #e6ecff;
+  margin-top: 48px;
+  padding: 32px 0 20px;
+}
+
+.site-footer a {
+  color: #ffffff;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.footer-grid h2 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.footer-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-grid li {
+  margin-bottom: 6px;
+}
+
+.site-footer__bottom {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.85rem;
+  color: #b9c6f0;
+}
+
+/* --------------------------------------------------------------------------
+   11. ABOUT / CONTACT PAGE HELPERS
+   -------------------------------------------------------------------------- */
+.page-header {
+  background-color: var(--colour-bg-alt);
+  padding: clamp(28px, 8vw, 48px) 0;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+
+.page-header p:last-child {
+  margin-bottom: 0;
+}
+
+.info-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.info-card {
+  padding: 20px;
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.info-grid--spaced-top {
+  margin-top: 24px;
+}
+
+.info-grid--spaced-bottom {
+  margin-bottom: 32px;
+}
+
+form {
+  max-width: 720px;
+}
+
+@media (max-width: 479px) {
+  .hero .btn,
+  .product-detail__actions .btn,
+  form > .btn {
+    width: 100%;
+  }
+
+  .product-detail__actions {
+    align-items: stretch;
+  }
+
+  .cart-summary {
+    text-align: left;
+  }
+
+  .site-footer {
+    margin-top: 24px;
+  }
+}
+
+@media (min-width: 480px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #featured-products {
+    min-height: 940px;
+  }
+
+  #product-grid:empty {
+    min-height: 2800px;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. TABLET BREAKPOINT (min-width: 768px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__list {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    border: none;
+    padding: 0;
+    gap: 24px;
+    box-shadow: none;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .nav__list a[aria-current="page"] {
+    box-shadow: inset 0 -2px 0 var(--colour-primary);
+    padding-left: 0;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #featured-products {
+    min-height: 920px;
+  }
+
+  #product-grid:empty {
+    min-height: 1900px;
+  }
+
+  .hero__title {
+    font-size: 2.4rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.1rem;
+  }
+
+  .product-detail {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .cart-row {
+    grid-template-columns: 80px minmax(140px, 1fr) minmax(80px, 0.7fr) auto;
+    grid-template-areas:
+      "image name price qty"
+      "image total total remove";
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. DESKTOP BREAKPOINT (min-width: 1024px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #featured-products {
+    min-height: 440px;
+  }
+
+  #product-grid:empty {
+    min-height: 1380px;
+  }
+
+  .hero__title {
+    font-size: 3rem;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1120px) {
+  .cart-row {
+    grid-template-columns: 80px minmax(160px, 2fr) minmax(80px, 1fr) auto minmax(90px, 1fr) auto;
+    grid-template-areas: "image name price qty total remove";
+  }
+}
+
+@media (hover: none) {
+  .product-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | CircuitNest</title>
+  <meta name="description" content="Review the items in your CircuitNest shopping cart, update quantities and see your total.">
+  <meta property="og:title" content="Your Cart | CircuitNest">
+  <meta property="og:description" content="Review your CircuitNest cart, update quantities and see the total price.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../media/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav__brand" href="index.html">
+        <img src="../media/images/logo.svg" alt="" width="32" height="32">
+        CircuitNest
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list">
+        <span class="sr-only">Menu</span>
+        ☰
+      </button>
+      <ul class="nav__list" id="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a class="nav__cart" href="cart.html" aria-current="page">
+            🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>Your Cart</h1>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <p id="cart-empty-message" hidden>Your cart is empty. <a href="products.html">Browse products</a> to add something.</p>
+
+        <div id="cart-items">
+          <!-- Cart rows are inserted here by script.js -->
+        </div>
+
+        <div class="cart-summary">
+          <p class="cart-summary__total">Total: <span id="cart-total">£0.00</span></p>
+        </div>
+
+        <section class="checkout-section" aria-labelledby="checkout-heading">
+          <h2 id="checkout-heading">Checkout details</h2>
+          <p>This is a front-end demo, so no payment is taken — submitting the form below simply confirms your order and empties the cart.</p>
+          <form id="checkout-form" novalidate>
+            <div class="form-group">
+              <label for="checkout-name">Full name</label>
+              <input type="text" id="checkout-name" name="checkout-name" autocomplete="name" required aria-describedby="checkout-name-error">
+              <span class="form-error" id="checkout-name-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="checkout-email">Email address</label>
+              <input type="email" id="checkout-email" name="checkout-email" autocomplete="email" required aria-describedby="checkout-email-error">
+              <span class="form-error" id="checkout-email-error" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="checkout-address">Delivery address</label>
+              <textarea id="checkout-address" name="checkout-address" rows="3" autocomplete="street-address" required aria-describedby="checkout-address-error"></textarea>
+              <span class="form-error" id="checkout-address-error" aria-live="polite"></span>
+            </div>
+            <button type="submit" class="btn btn--primary">Confirm order</button>
+            <p id="checkout-success" class="form-success" role="alert" tabindex="-1" hidden>
+              Thank you! Your order has been placed.
+            </p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>CircuitNest</h2>
+        <p>Your local electronics store, now online.</p>
+      </div>
+      <div>
+        <h2>Navigate</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@circuitnest.example">hello@circuitnest.example</a></li>
+          <li>01234 567 890</li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__bottom">&copy; <span id="current-year"></span> CircuitNest. All rights reserved.</p>
+  </footer>
+
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

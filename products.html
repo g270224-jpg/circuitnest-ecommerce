@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products | CircuitNest</title>
+  <meta name="description" content="Browse all electronics at CircuitNest: smartphones, laptops, audio, wearables and accessories.">
+  <meta property="og:title" content="Products | CircuitNest">
+  <meta property="og:description" content="Browse smartphones, laptops, audio, wearables and accessories at CircuitNest.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../media/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav__brand" href="index.html">
+        <img src="../media/images/logo.svg" alt="" width="32" height="32">
+        CircuitNest
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list">
+        <span class="sr-only">Menu</span>
+        ☰
+      </button>
+      <ul class="nav__list" id="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" aria-current="page">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a class="nav__cart" href="cart.html">
+            🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>All products</h1>
+        <p>Filter by category to find what you're looking for.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="filters" id="category-filters" role="group" aria-label="Filter products by category">
+          <!-- Filter buttons are inserted here by script.js -->
+        </div>
+        <div class="product-grid" id="product-grid">
+          <!-- Product cards are inserted here by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>CircuitNest</h2>
+        <p>Your local electronics store, now online.</p>
+      </div>
+      <div>
+        <h2>Navigate</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@circuitnest.example">hello@circuitnest.example</a></li>
+          <li>01234 567 890</li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__bottom">&copy; <span id="current-year"></span> CircuitNest. All rights reserved.</p>
+  </footer>
+
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

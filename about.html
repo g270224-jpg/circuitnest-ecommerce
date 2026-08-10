@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | CircuitNest</title>
+  <meta name="description" content="Learn about CircuitNest, a small electronics store bringing simple, honest tech shopping online.">
+  <meta property="og:title" content="About CircuitNest">
+  <meta property="og:description" content="Learn about CircuitNest and our simple approach to electronics shopping.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../media/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav__brand" href="index.html">
+        <img src="../media/images/logo.svg" alt="" width="32" height="32">
+        CircuitNest
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-list">
+        <span class="sr-only">Menu</span>
+        ☰
+      </button>
+      <ul class="nav__list" id="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <a class="nav__cart" href="cart.html">
+            🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <h1>About CircuitNest</h1>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <article>
+          <p>CircuitNest started as a small independent electronics shop, and this website is our way of bringing that same friendly, no-nonsense approach to shopping online.</p>
+          <p>We keep our range focused on the things people actually buy day to day: smartphones, laptops, audio and a few useful accessories. No confusing jargon, no pushy upselling — just clear prices and products we'd be happy to use ourselves.</p>
+        </article>
+
+        <div class="info-grid info-grid--spaced-top">
+          <div class="info-card">
+            <h2>Our mission</h2>
+            <p>Make buying everyday electronics simple, affordable and stress-free.</p>
+          </div>
+          <div class="info-card">
+            <h2>Our values</h2>
+            <p>Honesty, simplicity and treating customers the way we'd want to be treated.</p>
+          </div>
+          <div class="info-card">
+            <h2>Our promise</h2>
+            <p>Clear product information, fair prices and support when you need it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>CircuitNest</h2>
+        <p>Your local electronics store, now online.</p>
+      </div>
+      <div>
+        <h2>Navigate</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:hello@circuitnest.example">hello@circuitnest.example</a></li>
+          <li>01234 567 890</li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__bottom">&copy; <span id="current-year"></span> CircuitNest. All rights reserved.</p>
+  </footer>
+
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
